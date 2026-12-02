@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 
 // Country code + number, no "+" or spaces
-const WHATSAPP_NUMBER = "32477350461";
+const WHATSAPP_NUMBER = "32491735603";
 const DEFAULT_MESSAGE =
-  "Hello, I'd like to make an enquiry about your electrical services.";
+  "Bonjour, Ije voudrais me renseigner sur vos services d'electricite.";
 
 export default function WhatsAppButton() {
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -27,14 +27,11 @@ export default function WhatsAppButton() {
     >
       {/* Label (desktop hover) */}
       <span className="pointer-events-none hidden translate-x-2 rounded-full bg-blue-950 px-4 py-2 text-sm font-semibold text-yellow-300 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
-        Chat with us
+        Discuter avec nous
       </span>
 
       {/* Button */}
-      <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-green-600 text-white shadow-xl shadow-black/20 sm:h-16 sm:w-16">
-        {/* Pulse ring */}
-        <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30" />
-
+      <span className="relative flex h-14 w-14 items-center justify-center border border-yellow-300 rounded-full bg-blue-950 text-brand shadow-xl shadow-black/20 sm:h-16 sm:w-16">
         <svg
           viewBox="0 0 32 32"
           className="relative h-7 w-7 sm:h-8 sm:w-8"

@@ -13,7 +13,7 @@ export default function Loader() {
     const hideTimer = setTimeout(() => {
       setVisible(false); // remove from DOM
       document.body.style.overflow = "";
-    }, 3200);
+    }, 2800);
 
     return () => {
       clearTimeout(fadeTimer);

@@ -18,15 +18,15 @@ import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import Loader from "@/components/layout/Loader";
 
 const SITE_CONFIG = {
-  name: "Solvex",
-  company: "Solvex Inc. Electrical Services",
-  url: "https://solvextext.vercel.app",
-  twitterHandle: "@solvexelectric",
+  name: "Duqelec",
+  company: "Duqelec Solutions électriques",
+  url: "https://duqelec.vercel.app",
+  twitterHandle: "@duqelec",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_CONFIG.name} - Professional Electrician & Electrical Services`,
+    default: `${SITE_CONFIG.name} - Électricien professionnel et services électriques`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: `Power your home or business safely with ${SITE_CONFIG.name}. Reliable, certified electrical solutions including emergency repairs, wiring installations, panel upgrades, and smart home lighting.`,
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_CONFIG.url,
-    title: `${SITE_CONFIG.name} - Certified Electrician & Electrical Solutions`,
+    title: `${SITE_CONFIG.name} - Électricien certifié et solutions électriques`,
     description:
-      "Expert electrical repairs, installations, and safety inspections for residential and commercial properties.",
+      "Réparations électriques, installations et inspections de sécurité réalisées par des experts pour les particuliers et les professionnels.",
     siteName: SITE_CONFIG.name,
     images: [
       {

@@ -1,6 +1,6 @@
 "use client";
 
-import BgGlassmorphism from "@/components/layout/BgGlassmorphism";
+// import BgGlassmorphism from "@/components/layout/BgGlassmorphism";
 import { Footer } from "@/components/layout/Footer";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -11,7 +11,7 @@ const Layout = ({ children }: PropsWithChildren) => {
     <div className="relative bg-white">
       <Navbar />
       <main className="">
-        <BgGlassmorphism />
+        {/* <BgGlassmorphism /> */}
         {children}
       </main>
       <Footer />

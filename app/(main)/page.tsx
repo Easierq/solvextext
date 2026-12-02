@@ -6,6 +6,8 @@ import HorizontalGallery from "@/components/home/HorizontalGallery";
 import ElectricalCTA from "@/components/home/ElectricalCTA";
 import ConsultationForm from "@/components/home/ConsultationForm";
 import { Testimonials } from "@/components/home/testimonials";
+import Accordion from "@/components/accordion/Accordion";
+import { accordionItems } from "@/components/accordion/accordion-data";
 
 export default function HomePage() {
   return (
@@ -15,10 +17,11 @@ export default function HomePage() {
       <FeaturedServices />
       <AboutSection />
       <HorizontalGallery />
+      <Accordion items={accordionItems} />
       <Testimonials />
 
       <ElectricalCTA />
-      <ConsultationForm />
+      {/* <ConsultationForm /> */}
     </div>
   );
 }

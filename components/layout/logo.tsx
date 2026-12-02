@@ -6,7 +6,7 @@ export const Logo = ({ width = "w-[100px]" }) => {
   return (
     <Link href="/" className="inline-block">
       <Image
-        src="/lw.svg"
+        src="/ls.svg"
         alt="logo"
         width={100}
         height={40}

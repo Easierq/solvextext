@@ -19,7 +19,7 @@ module.exports = {
     extend: {
       colors: {
         "brand-primary": "#04868j",
-        brand: "#4C60DC",
+        brand: "#f5e642",
         "brand-secondary": "#93ebc9",
         "brand-green": "#12d395",
         "brand-yellow": "#f1c917",

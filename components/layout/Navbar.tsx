@@ -15,9 +15,7 @@ const navLinks = [
   { name: "Accueil", href: "/" },
   { name: "Services", href: "/" },
   { name: "Dėpannage", href: "/" },
-  { name: "Cartifications", href: "/" },
-  { name: "Blog", href: "/" },
-  // { name: "Contact", href: "/contact" },
+  { name: "Contact", href: "/" },
 ];
 
 export function Navbar() {
@@ -49,9 +47,10 @@ export function Navbar() {
       >
         <div className="container mx-auto px-6">
           <div
-            className={`flex justify-between items-center border border-white/10 bg-yellow-300 px-5 py-3 rounded-full transition-all ${
+            className={`flex justify-between items-center backdrop-blur-xl bg-white/5 border border-white/10 px-5 py-3 rounded-full transition-all ${
               scrolled
-                ? "shadow-yellow-500/10 border-none backdrop-blur-xl bg-white/5"
+                ? // ? "shadow-yellow-500/10 border-none backdrop-blur-xl bg-white/5"
+                  "shadow-yellow-500/10 border-none bg-white"
                 : "backdrop-blur-xl"
             }`}
           >
@@ -64,22 +63,22 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-xs font-medium tracking-[0.2em] text-blue-950 transition-colors relative group"
+                  className="text-[13px] font-bold tracking-[0.2em] text-blue-950 transition-colors relative group"
                 >
                   {link.name}
                   <span className="absolute -bottom-2 left-0 w-0 h-[1px] bg-blue-950 transition-all group-hover:w-full" />
                 </Link>
               ))}
-              <Link href="/">
+              <a href="tel:+32491735603">
                 <Button
                   variant="outline"
                   className={cn(
-                    "w-auto px-6 text-yellow-300 font-bold border-none bg-blue-950 rounded-full",
+                    "w-auto px-6 text-yellow-300 font-medium border-none bg-blue-950 rounded-full",
                   )}
                 >
                   Contactez-nous
                 </Button>
-              </Link>
+              </a>
             </div>
 
             <button
@@ -98,7 +97,7 @@ export function Navbar() {
       <nav
         className={cn(
           "z-[70] h-16 w-full fixed md:hidden top-0",
-          scrolled && "bg-yellow-300",
+          scrolled && "bg-brand",
         )}
       >
         <div className="flex h-full items-center justify-between max-w-7xl container mx-auto px-6">
@@ -125,7 +124,7 @@ export function Navbar() {
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             // className="fixed inset-0 z-[200] bg-blue-50 flex flex-col p-10 overflow-y-scroll hidden-scrollbar"
-            className="fixed top-0 left-0 right-0 bottom-0 min-h-screen z-[200] bg-yellow-300 flex flex-col p-10 overflow-y-scroll hidden-scrollbar"
+            className="fixed top-0 left-0 right-0 bottom-0 min-h-screen z-[200] bg-brand flex flex-col p-10 overflow-y-scroll hidden-scrollbar"
           >
             <div className="flex justify-between items-center mb-12">
               <Logo />
@@ -169,7 +168,7 @@ export function Navbar() {
                 className="block text-right cursor-pointer group"
               >
                 <p className="text-blue-950 font-bold italic text-xl leading-none mb-1 group-hover:underline">
-                  Let's talk.
+                  Discutons
                 </p>
                 <p className="text-gray-600 text-xs tracking-tighter">
                   +32 477 3504 6

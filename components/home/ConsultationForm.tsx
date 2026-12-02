@@ -17,7 +17,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-// Indicatif pays + numéro, sans "+" ni espaces
+// Country code + number, without "+" or spaces
 const WHATSAPP_NUMBER = "234XXXXXXXXXX";
 
 interface FormData {
@@ -60,7 +60,7 @@ const inputClass =
 const optionClass = (selected: boolean, extra = "") =>
   `rounded-xl border-2 font-semibold transition-all ${extra} ${
     selected
-      ? "border-neutral-900 bg-yellow-300 text-neutral-900 shadow-md"
+      ? "border-neutral-900 bg-brand text-neutral-900 shadow-md"
       : "border-gray-200 bg-white text-gray-700 hover:border-yellow-400 hover:bg-yellow-50"
   }`;
 
@@ -113,7 +113,7 @@ const ConsultationForm: React.FC = () => {
 
   const handleSubmit = (): void => {
     // TODO : envoyer les données du formulaire vers votre API / service e-mail
-    console.log("Demande de devis envoyée :", formData);
+    console.log("Estimate request sent:", formData);
     setSubmitted(true);
   };
 
@@ -166,20 +166,20 @@ const ConsultationForm: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
-              <div className="w-20 h-20 bg-yellow-300 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-brand rounded-full flex items-center justify-center mx-auto mb-6">
                 <CheckCircle className="w-12 h-12 text-neutral-900" />
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-blue-950 mb-4">
                 Merci !
               </h2>
               <p className="text-lg md:text-xl text-slate-600 mb-8">
-                Votre demande de devis a bien été reçue. L’un de nos
-                électriciens l’examinera et vous contactera dans les 24 heures.
+                Your estimate request has been received. One of our electricians
+                will review it and contact you within 24 hours.
               </p>
 
               <div className="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-6 mb-8">
                 <h3 className="font-bold text-neutral-900 mb-3">
-                  Prochaines étapes
+                  Next steps
                 </h3>
                 <div className="space-y-2 text-left text-neutral-800">
                   <p>Nous examinons les détails de votre demande</p>
@@ -202,13 +202,13 @@ const ConsultationForm: React.FC = () => {
                   >
                     <path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3Zm0 23.7c-1.95 0-3.86-.52-5.53-1.5l-.4-.23-3.98 1.02 1.06-3.88-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.7 16.003 26.7Zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z" />
                   </svg>
-                  Envoyer les détails sur WhatsApp
+                  Send details on WhatsApp
                 </button>
                 <button
                   onClick={reset}
-                  className="border-2 border-blue950bg-blue-950 text-blue950bg-blue-950 hover:bg-yellow-300 px-5 py-3.5 rounded-xl font-bold transition-colors"
+                  className="border-2 border-blue950bg-blue-950 text-blue950bg-blue-950 hover:bg-brand px-5 py-3.5 rounded-xl font-bold transition-colors"
                 >
-                  Demander un autre devis
+                  Request another estimate
                 </button>
               </div>
             </div>
@@ -228,9 +228,9 @@ const ConsultationForm: React.FC = () => {
           {/* Titre */}
           <div className="flex flex-col items-start text-left mb-10">
             <h2 className="text-4xl md:text-5xl font-black tracking-tight text-blue-950 leading-[1.1] mb-4">
-              Donnons vie à{" "}
-              <span className="bg-yellow-300 px-2 rounded-md inline-block">
-                votre projet
+              Let’s bring{" "}
+              <span className="bg-brand px-2 rounded-md inline-block">
+                your project to life
               </span>
             </h2>
             <p className="text-lg md:text-xl text-slate-600 max-w-xl">
@@ -243,13 +243,13 @@ const ConsultationForm: React.FC = () => {
           <div className="mb-8">
             <div className="flex justify-between mb-2 text-sm font-semibold text-slate-600">
               <span>
-                Étape {currentStep} sur {TOTAL_STEPS}
+                Step {currentStep} of {TOTAL_STEPS}
               </span>
-              <span>{Math.round(progress)} % terminé</span>
+              <span>{Math.round(progress)}% complete</span>
             </div>
             <div className="h-3 bg-neutral-900/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-yellow-300 border-r-2 border-neutral-900 transition-all duration-500 rounded-full"
+                className="h-full bg-brand border-r-2 border-neutral-900 transition-all duration-500 rounded-full"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -261,7 +261,7 @@ const ConsultationForm: React.FC = () => {
               <div className="space-y-6">
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-bold text-blue-950">
-                    Vos coordonnées
+                    Your details
                   </h3>
                   <p className="text-slate-600">
                     Comment pouvons-nous vous joindre ?
@@ -271,7 +271,7 @@ const ConsultationForm: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Prénom *
+                      First name *
                     </label>
                     <input
                       type="text"
@@ -318,7 +318,7 @@ const ConsultationForm: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Numéro de téléphone *
+                      Phone number *
                     </label>
                     <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -362,7 +362,7 @@ const ConsultationForm: React.FC = () => {
                     De quoi avez-vous besoin ?
                   </h3>
                   <p className="text-slate-600">
-                    Sélectionnez toutes les options concernées
+                    Select all applicable options
                   </p>
                 </div>
 
@@ -372,12 +372,12 @@ const ConsultationForm: React.FC = () => {
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {[
-                      "Câblage de maison",
-                      "Mise à niveau du tableau électrique",
-                      "Éclairage",
+                      "Home wiring",
+                      "Electrical panel upgrade",
+                      "Lighting",
                       "Solaire et onduleur",
                       "Diagnostic de panne",
-                      "Réparation d’urgence",
+                      "Emergency repair",
                       "Prises et interrupteurs",
                       "Travaux commerciaux",
                       "Autre",
@@ -465,7 +465,7 @@ const ConsultationForm: React.FC = () => {
                 <div>
                   <label className="flex items-center gap-1 text-sm font-semibold text-gray-700 mb-3">
                     <DollarSign className="w-4 h-4" />
-                    Budget estimé *
+                    Estimated budget *
                   </label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {[
@@ -473,7 +473,7 @@ const ConsultationForm: React.FC = () => {
                       "$100 - $500",
                       "$500 - $2,000",
                       "$2,000+",
-                      "Pas encore sûr",
+                      "Not sure yet",
                     ].map((budget) => (
                       <button
                         key={budget}
@@ -531,7 +531,7 @@ const ConsultationForm: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Date souhaitée *
+                      Preferred date *
                     </label>
                     <input
                       type="date"
@@ -545,7 +545,7 @@ const ConsultationForm: React.FC = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Heure souhaitée *
+                      Preferred time *
                     </label>
                     <select
                       value={formData.preferredTime}
@@ -554,7 +554,7 @@ const ConsultationForm: React.FC = () => {
                       }
                       className={inputClass}
                     >
-                      <option value="">Sélectionnez une heure</option>
+                      <option value="">Select a time</option>
                       <option value="Matin (8 h - 12 h)">
                         Matin (8 h - 12 h)
                       </option>
@@ -570,7 +570,7 @@ const ConsultationForm: React.FC = () => {
 
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-3">
-                    Moyen de contact souhaité *
+                    Preferred contact method *
                   </label>
                   <div className="grid grid-cols-3 gap-3">
                     {[
@@ -620,7 +620,7 @@ const ConsultationForm: React.FC = () => {
                   type="button"
                   onClick={nextStep}
                   disabled={!canContinue()}
-                  className="px-8 py-3 bg-yellow-300 hover:bg-yellow-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-neutral-900 rounded-xl font-bold transition-colors flex items-center gap-2 shadow-md disabled:shadow-none"
+                  className="px-8 py-3 bg-brand hover:bg-yellow-400 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-neutral-900 rounded-xl font-bold transition-colors flex items-center gap-2 shadow-md disabled:shadow-none"
                 >
                   Continuer
                   <ArrowRight className="w-5 h-5" />
