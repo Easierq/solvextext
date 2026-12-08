@@ -85,7 +85,8 @@ export function Footer() {
             </a> */}
             <LogoWhite />
             <p className="mt-5 text-sm text-[#c3c7d2]">
-              Des travaux électriques sûrs et intelligents, de jour comme de nuit.
+              Des travaux électriques sûrs et intelligents, de jour comme de
+              nuit.
             </p>
           </div>
 
@@ -114,7 +115,7 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="flex w-full flex-col gap-5 border-t border-white/[0.07] py-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex w-full flex-col gap-5 border-t border-white/[0.07] pt-6 pb-10 md:py-6 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-[#b4b8c4]">
             © 2026 {SITE_NAME} · Rue des Poissonniers 14, 1000 Bruxelles
           </p>

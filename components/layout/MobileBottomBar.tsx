@@ -14,7 +14,7 @@ interface MobileBottomBarProps {
 export default function MobileBottomBar({
   isOpen = true,
   statusText = "Ouvert · jusqu'à 21h00",
-  whatsappHref = "https://wa.me/32400000000",
+  whatsappHref = "https://wa.me/32491735603",
 }: MobileBottomBarProps) {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-neutral-200 bg-white px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:hidden">

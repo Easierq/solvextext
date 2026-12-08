@@ -41,14 +41,14 @@ export default function CtaQuoteForm() {
   };
 
   return (
-    <section className="w-full bg-white px-6">
+    <section className="w-full bg-white md:px-6">
       <div
-        className="mx-auto grid w-full container  gap-10 rounded-[28px] md:rounded-[40px] lg:grid-cols-2 lg:gap-16"
-        style={{
-          background: PRIMARY,
-          color: DARK,
-          padding: "clamp(24px, 5vw, 80px)",
-        }}
+        className="mx-auto grid w-full bg-[#c8ff68] px-6 py-8 md:p-8 container text-[#0b1d3a] gap-10 rounded-none md:rounded-[40px] lg:grid-cols-2 lg:gap-16"
+        // style={{
+        //   background: PRIMARY,
+        //   color: DARK,
+        //   padding: "clamp(24px, 5vw, 80px)",
+        // }}
       >
         {/* Left */}
         <div className="flex flex-col justify-between gap-10">
@@ -58,8 +58,8 @@ export default function CtaQuoteForm() {
               Dites-nous ce dont vous avez besoin.
             </h2>
             <p className="mt-5 max-w-[28rem] text-[15px] leading-relaxed">
-              Remplissez le court formulaire et nous vous répondrons sous un jour
-              ouvré, généralement bien plus rapidement.
+              Remplissez le court formulaire et nous vous répondrons sous un
+              jour ouvré, généralement bien plus rapidement.
             </p>
           </div>
 
@@ -88,7 +88,8 @@ export default function CtaQuoteForm() {
               </span>
               <h3 className="text-2xl font-semibold">Merci !</h3>
               <p className="mt-2 max-w-xs text-sm text-slate-600">
-                Nous avons bien reçu votre demande et vous contacterons très bientôt.
+                Nous avons bien reçu votre demande et vous contacterons très
+                bientôt.
               </p>
             </div>
           ) : (

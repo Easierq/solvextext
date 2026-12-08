@@ -140,7 +140,7 @@ function Compare({ project }: { project: Project }) {
 export default function BeforeAfter() {
   return (
     <section
-      className={`${sans.className} w-full bg-white py-10 md:py-16`}
+      className={`${sans.className} w-full bg-white py-10 pt-8 md:py-16`}
       // style={{
       //   padding: "clamp(18px, 3.4vw, 56px) clamp(14px, 4.6vw, 80px)",
       // }}

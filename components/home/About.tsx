@@ -47,7 +47,8 @@ export default function About() {
           À propos de nous
         </h2>
         <div className="mt-6 max-w-md text-balance text-start md:text-center md:mx-auto text-slate-600">
-          Une entreprise familiale à qui vous pouvez confier votre maison et votre sécurité
+          Une entreprise familiale à qui vous pouvez confier votre maison et
+          votre sécurité
         </div>
         <div className="mt-8 md:mt-12 grid w-full grid-cols-1 items-start gap-y-8 md:grid-cols-[1.15fr_auto_1fr] md:items-center md:gap-x-[clamp(24px,5vw,90px)]">
           {/* Contact details */}
@@ -80,10 +81,7 @@ export default function About() {
 
           {/* Photo */}
           <div className="relative mx-auto w-[min(62vw,270px)] md:w-[clamp(200px,26vw,360px)]">
-            <div
-              className="aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-neutral-300"
-              style={{ boxShadow: "0 24px 50px -12px rgba(40,30,10,0.35)" }}
-            >
+            <div className="aspect-[3/4] w-full overflow-hidden rounded-[22px] bg-neutral-300">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={PHOTO}
@@ -98,14 +96,18 @@ export default function About() {
             <p>
               Nom Prénom, <em>électricien</em> à Zaventem depuis cinq ans. Je
               m’occupe de tout, des dépannages et rénovations aux installations
-              intelligentes, dans la région de Bruxelles et dans toute la Belgique.
+              intelligentes, dans la région de Bruxelles et dans toute la
+              Belgique.
             </p>
             <p>
-              Ma conviction : un travail électrique sûr et conforme repose sur le
-              soin. Pas de raccourcis, pas de promesses impossibles, pas de mauvaise
-              surprise sur la facture.
+              Ma conviction : un travail électrique sûr et conforme repose sur
+              le soin. Pas de raccourcis, pas de promesses impossibles, pas de
+              mauvaise surprise sur la facture.
             </p>
-            <p>Chaque chantier est traité comme s’il s’agissait de ma propre maison.</p>
+            <p>
+              Chaque chantier est traité comme s’il s’agissait de ma propre
+              maison.
+            </p>
 
             <a
               href="tel:+32491735603"

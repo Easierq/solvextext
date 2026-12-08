@@ -178,7 +178,7 @@ export default function ElectricalServices() {
                   {s.title}
                 </h3>
                 <p
-                  className={`mt-2 leading-[1.55] text-white/80 ${
+                  className={`mt-2 hidden leading-[1.55] text-white/80 ${
                     s.big
                       ? "max-w-[400px] text-[12px] lg:text-[13px]"
                       : "max-w-[320px] text-[11px]"
@@ -187,7 +187,7 @@ export default function ElectricalServices() {
                   {s.desc}
                 </p>
                 <span
-                  className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-semibold lg:text-[11px]"
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium lg:text-[11px]"
                   style={{ color: PRIMARY }}
                 >
                   En savoir plus

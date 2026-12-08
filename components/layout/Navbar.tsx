@@ -64,9 +64,14 @@ export function Navbar() {
         }`}
       >
         <div className="container mx-auto px-6">
-          <div
+          {/* <div
             className={`flex justify-between items-center px-3 py-3 rounded-full transition-all duration-500 ${
               isLight ? "bg-white" : "bg-transparent"
+            }`}
+          > */}
+          <div
+            className={`flex justify-between items-center py-3 rounded-full transition-all duration-500 ${
+              isLight ? "bg-white px-3" : "bg-transparent px-0"
             }`}
           >
             {/* Logo */}

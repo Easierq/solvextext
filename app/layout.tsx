@@ -113,7 +113,7 @@ export default function RootLayout({
         <Loader />
         <MobileBottomBar
           isOpen={true}
-          statusText="Open · until 21:00"
+          statusText="Ouvert"
           directionsHref="https://maps.google.com/?q=iconnectstore"
           whatsappHref="https://wa.me/32123456789?text=Hi%2C%20I%20have%20a%20question"
         />
