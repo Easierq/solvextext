@@ -1,12 +1,3 @@
-// /** @type {import('next').NextConfig} */
-// const nextConfig = {
-//   images: {
-//     domains: ["uploadthing.com", "utfs.io"],
-//   },
-// };
-
-// module.exports = nextConfig;
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   webpack: (config) => {
@@ -18,7 +9,12 @@ const nextConfig = {
     return config;
   },
   images: {
-    domains: ["uploadthing.com", "utfs.io", "images.unsplash.com"],
+    domains: [
+      "uploadthing.com",
+      "utfs.io",
+      "images.unsplash.com",
+      "res.cloudinary.com",
+    ],
   },
 };
 

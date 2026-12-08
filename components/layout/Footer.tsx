@@ -1,531 +1,193 @@
-// "use client";
-
-// import React, { useState, useEffect } from "react";
-// import {
-//   Phone,
-//   Mail,
-//   MapPin,
-//   Facebook,
-//   Instagram,
-//   Twitter,
-//   Youtube,
-//   Zap,
-//   ShieldCheck,
-//   Clock,
-//   BadgeCheck,
-//   ArrowUp,
-//   ArrowRight,
-//   MessageCircle,
-// } from "lucide-react";
-// import { Logo } from "./logo";
-// import { SITE_NAME } from "@/lib/constants";
-
-// // Country code + number, without "+" or spaces
-// const WHATSAPP_NUMBER = "32491735603";
-
-// const features = [
-//   {
-//     icon: Clock,
-//     title: "24/7 emergency service",
-//     text: "Always available",
-//   },
-//   {
-//     icon: ShieldCheck,
-//     title: "Licensed and insured",
-//     text: "Certified electricians",
-//   },
-//   {
-//     icon: BadgeCheck,
-//     title: "Free estimates",
-//     text: "Clear, honest pricing",
-//   },
-//   {
-//     icon: Zap,
-//     title: "Quality guarantee",
-//     text: "Safe, standards-compliant work",
-//   },
-// ];
-
-// const socials = [
-//   { icon: Facebook, label: "Facebook", href: "#" },
-//   { icon: Instagram, label: "Instagram", href: "#" },
-//   { icon: Twitter, label: "Twitter", href: "#" },
-//   { icon: Youtube, label: "YouTube", href: "#" },
-// ];
-
-// const quickLinks = [
-//   { name: "Home", href: "/" },
-//   { name: "Services", href: "/services" },
-//   { name: "Emergency repairs", href: "/" },
-//   { name: "Certifications", href: "/" },
-//   { name: "Blog", href: "/" },
-//   { name: "Contact", href: "/contact" },
-// ];
-
-// const services = [
-//   { label: "Residential wiring", href: "/" },
-//   { label: "Commercial electrical", href: "/" },
-//   { label: "Electrical panel upgrades", href: "/" },
-//   { label: "Lighting installation", href: "/" },
-//   { label: "Solaire et onduleurs", href: "/" },
-//   { label: "Emergency repairs", href: "/" },
-// ];
-
-// const legalLinks = [
-//   { label: "Privacy policy", href: "/privacy" },
-//   { label: "Terms of use", href: "/terms" },
-//   { label: "Cookie policy", href: "/cookies" },
-// ];
-
-// export const Footer = () => {
-//   const [email, setEmail] = useState("");
-//   const [showScrollTop, setShowScrollTop] = useState(false);
-
-//   useEffect(() => {
-//     const handleScroll = () => {
-//       setShowScrollTop(window.scrollY > 400);
-//     };
-//     window.addEventListener("scroll", handleScroll);
-//     return () => window.removeEventListener("scroll", handleScroll);
-//   }, []);
-
-//   const scrollToTop = () => {
-//     window.scrollTo({ top: 0, behavior: "smooth" });
-//   };
-
-//   const handleWhatsApp = () => {
-//     const message = "Hello, I need an electrician. Please get back to me.";
-//     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-//     window.open(url, "_blank", "noopener,noreferrer");
-//   };
-
-//   const handleSubscribe = (e: React.FormEvent) => {
-//     e.preventDefault();
-//     // TODO : connecter au service de lettre d’information
-//     setEmail("");
-//   };
-
-//   return (
-//     <footer className="relative overflow-hidden">
-//       <div className="bg-brand rounded-t-[48px] text-neutral-900">
-//         <div className="relative container px-6 max-w-7xl mx-auto w-full pt-14">
-//           {/* ── Grille principale ── */}
-//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14">
-//             {/* Informations sur l’entreprise */}
-//             <div className="lg:col-span-2">
-//               <div className="mb-5">
-//                 <Logo />
-//               </div>
-//               <p className="text-neutral-800 mb-6 leading-relaxed max-w-md">
-//                 Safe, reliable electrical solutions for homes and businesses.
-//                 From new installations to emergency repairs, our certified
-//                 electricians power your everyday life with trusted quality.
-//               </p>
-
-//               {/* Réseaux sociaux */}
-//               <div className="flex gap-3 mb-8">
-//                 {socials.map(({ icon: Icon, label, href }) => (
-//                   <a
-//                     key={label}
-//                     href={href}
-//                     aria-label={label}
-//                     className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-950 text-yellow-300 hover:bg-blue-900 hover:text-yellow-200 hover:-translate-y-1 transition-all"
-//                   >
-//                     <Icon className="h-5 w-5" />
-//                   </a>
-//                 ))}
-//               </div>
-
-//               {/* Lettre d’information */}
-//               {/* <div>
-//                 <h4 className="font-bold mb-3">
-//                   Get electrical safety tips and special offers
-//                 </h4>
-//                 <form
-//                   onSubmit={handleSubscribe}
-//                   className="flex max-w-md items-center gap-2 rounded-2xl bg-white p-1.5 shadow-lg"
-//                 >
-//                   <input
-//                     type="email"
-//                     required
-//                     value={email}
-//                     onChange={(e) => setEmail(e.target.value)}
-//                     placeholder="Votre adresse e-mail"
-//                     className="min-w-0 flex-1 bg-transparent px-4 py-2 text-neutral-900 placeholder-neutral-400 focus:outline-none"
-//                   />
-//                   <button
-//                     type="submit"
-//                     className="inline-flex items-center gap-2 rounded-xl bg-blue-950 px-5 py-2.5 font-semibold text-yellow-300 hover:bg-blue-900 transition-colors"
-//                   >
-//                     Subscribe
-//                     <ArrowRight className="h-4 w-4" />
-//                   </button>
-//                 </form>
-//               </div> */}
-//             </div>
-
-//             {/* Liens rapides */}
-//             <div>
-//               <h3 className="text-lg font-black mb-5">Quick links</h3>
-//               <ul className="space-y-3">
-//                 {quickLinks.map((link) => (
-//                   <li key={link.name}>
-//                     <a
-//                       href={link.href}
-//                       className="group inline-flex items-center gap-1 text-neutral-800 hover:text-black font-medium transition-colors"
-//                     >
-//                       <span className="h-0.5 w-0 bg-neutral-900 group-hover:w-3 transition-all" />
-//                       {link.name}
-//                     </a>
-//                   </li>
-//                 ))}
-//               </ul>
-//             </div>
-
-//             {/* Services */}
-//             <div>
-//               <h3 className="text-lg font-black mb-5">Our services</h3>
-//               <ul className="space-y-3">
-//                 {services.map((link) => (
-//                   <li key={link.label}>
-//                     <a
-//                       href={link.href}
-//                       className="group inline-flex items-center gap-1 text-neutral-800 hover:text-black font-medium transition-colors"
-//                     >
-//                       <span className="h-0.5 w-0 bg-neutral-900 group-hover:w-3 transition-all" />
-//                       {link.label}
-//                     </a>
-//                   </li>
-//                 ))}
-//               </ul>
-//             </div>
-
-//             {/* Coordonnées */}
-//             <div>
-//               <h3 className="text-lg font-black mb-5">Contact us</h3>
-//               <ul className="space-y-4">
-//                 <li className="flex items-center gap-3">
-//                   {/* <Phone className="h-5 w-5 flex-shrink-0" /> */}
-//                   <a
-//                     href="tel:+32477350461"
-//                     className="text-neutral-800 hover:text-black font-medium transition-colors"
-//                   >
-//                     +32 477 3504 6
-//                   </a>
-//                 </li>
-//                 <li className="flex items-center gap-3">
-//                   {/* <Mail className="h-5 w-5 flex-shrink-0" /> */}
-//                   <a
-//                     href={`mailto:support@${SITE_NAME.toLowerCase()}.com`}
-//                     className="break-all text-neutral-800 hover:text-black font-medium transition-colors"
-//                   >
-//                     support@{SITE_NAME.toLowerCase()}.com
-//                   </a>
-//                 </li>
-//               </ul>
-
-//               <div className="mt-6">
-//                 <h4 className="font-bold mb-2">Opening hours</h4>
-//                 <div className="text-sm text-neutral-800 space-y-1">
-//                   <p>Lun. - Ven. : 8 h 00 - 18 h 00</p>
-//                   <p>Sam. : 9 h 00 - 16 h 00</p>
-//                   <p className="font-bold">Urgences : 24 h/24, 7 j/7</p>
-//                 </div>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* ── Barre inférieure ── */}
-//       <div className="relative bg-blue-950">
-//         <div className="px-6 max-w-7xl mx-auto w-full py-5">
-//           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-//             <p className="text-brand text-sm text-center md:text-left">
-//               © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
-//             </p>
-
-//             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-//               {legalLinks.map((link) => (
-//                 <a
-//                   key={link.label}
-//                   href={link.href}
-//                   className="text-brand hover:text-yellow-300 transition-colors"
-//                 >
-//                   {link.label}
-//                 </a>
-//               ))}
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// };
-
 "use client";
 
-import React, { useState, useEffect } from "react";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube,
-  Zap,
-  ShieldCheck,
-  Clock,
-  BadgeCheck,
-  ArrowUp,
-  ArrowRight,
-  MessageCircle,
-} from "lucide-react";
-import { Logo } from "./logo";
 import { SITE_NAME } from "@/lib/constants";
+import React, { useState } from "react";
+import { Logo, LogoWhite } from "./logo";
 
-// Indicatif pays + numéro, sans "+" ni espaces
-const WHATSAPP_NUMBER = "32491735603";
+type FooterLink = { label: string; href: string };
+type FooterColumn = { title: string; links: FooterLink[] };
 
-const features = [
+const columns: FooterColumn[] = [
   {
-    icon: Clock,
-    title: "Dépannage 24 h/24, 7 j/7",
-    text: "Toujours disponibles",
+    title: "Services",
+    links: [
+      { label: "Travaux électriques généraux", href: "/" },
+      { label: "Rénovation électrique", href: "/" },
+      { label: "Nouvelles installations", href: "/" },
+      { label: "Mise en conformité électrique", href: "/" },
+      { label: "Dépannage et maintenance", href: "/" },
+    ],
   },
   {
-    icon: ShieldCheck,
-    title: "Agréés et assurés",
-    text: "Électriciens certifiés",
+    title: "Maison connectée et sécurité",
+    links: [
+      { label: "Domotique", href: "/" },
+      { label: "Éclairage et LED", href: "/" },
+      { label: "Caméras de vidéosurveillance", href: "/" },
+      { label: "Interphone vidéo", href: "/" },
+      { label: "Systèmes audio", href: "/" },
+      { label: "Réparation de bornes de recharge", href: "/" },
+      { label: "Réparation de volets roulants", href: "/" },
+    ],
   },
   {
-    icon: BadgeCheck,
-    title: "Devis gratuits",
-    text: "Des tarifs clairs et honnêtes",
+    title: "Entreprise",
+    links: [
+      { label: "À propos", href: "/" },
+      { label: "Projets", href: "/" },
+      { label: "Blog", href: "/" },
+      { label: "Contact", href: "/" },
+    ],
   },
   {
-    icon: Zap,
-    title: "Garantie de qualité",
-    text: "Travaux sûrs et conformes aux normes",
+    title: "Aide",
+    links: [
+      { label: "Urgence 24h/24, 7j/7", href: "tel:+3247735046" },
+      { label: "Devis gratuit", href: "/contact" },
+      { label: "Mentions légales", href: "/legal" },
+      { label: "Confidentialité", href: "/privacy" },
+    ],
   },
 ];
 
-const socials = [
-  { icon: Facebook, label: "Facebook", href: "#" },
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Twitter, label: "Twitter", href: "#" },
-  { icon: Youtube, label: "YouTube", href: "#" },
-];
+const languages = ["EN", "FR", "NL"] as const;
 
-const quickLinks = [
-  { name: "Accueil", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Dépannage d’urgence", href: "/" },
-  { name: "Contact", href: "/contact" },
-];
-
-const services = [
-  { label: "Câblage résidentiel", href: "/" },
-  { label: "Électricité commerciale", href: "/" },
-  { label: "Installation d’éclairage", href: "/" },
-  { label: "Dépannage d’urgence", href: "/" },
-];
-
-// const legalLinks = [
-//   { label: "Politique de confidentialité", href: "/privacy" },
-//   { label: "Conditions d’utilisation", href: "/terms" },
-//   { label: "Politique relative aux cookies", href: "/cookies" },
-// ];
-const legalLinks = [
-  { label: "Conditions d’utilisation", href: "/" },
-  { label: "Politique relative aux cookies", href: "/" },
-];
-
-export const Footer = () => {
-  const [email, setEmail] = useState("");
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handleWhatsApp = () => {
-    const message =
-      "Bonjour, j’ai besoin d’un électricien. Merci de me recontacter.";
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO : connecter au service de lettre d’information
-    setEmail("");
-  };
+export function Footer() {
+  const [lang, setLang] = useState<(typeof languages)[number]>("EN");
 
   return (
-    <footer className="relative overflow-hidden">
-      <div className="bg-brand rounded-t-[48px] text-neutral-900">
-        <div className="relative container px-6 max-w-7xl mx-auto w-full pt-14">
-          {/* ── Grille principale ── */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14">
-            {/* Informations sur l’entreprise */}
-            <div className="lg:col-span-2">
-              <div className="mb-5">
-                <Logo />
+    <footer className="w-full border-t border-white/5 bg-[#0a0a0a] text-[13px] text-[#b4b8c4]">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-9">
+        {/* Top */}
+        <div className="flex w-full flex-col gap-8 pb-14 pt-12 md:flex-row md:pb-12">
+          {/* Brand */}
+          <div className="md:flex-1">
+            {/* <a href="/" className="inline-flex items-center text-white">
+              <svg
+                width="10"
+                height="24"
+                viewBox="0 0 10 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                className="mr-1"
+                aria-hidden
+              >
+                <path d="M3 1v4M7 1v4M2 5h6v5a3 3 0 0 1-3 3 3 3 0 0 1-3-3V5ZM5 13v5a2 2 0 0 1-2 2" />
+              </svg>
+              <span className="text-[26px] font-medium leading-none tracking-tight">
+                connect
+              </span>
+              <span className="mt-2 text-[14px] leading-none text-white/90">
+                .store
+              </span>
+            </a> */}
+            <LogoWhite />
+            <p className="mt-5 text-sm text-[#c3c7d2]">
+              Des travaux électriques sûrs et intelligents, de jour comme de nuit.
+            </p>
+          </div>
+
+          {/* Link columns */}
+          <div className="grid grid-cols-2 gap-x-10 gap-y-10 md:ml-auto md:flex md:flex-none md:gap-x-[70px]">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <h2 className="text-[13px] font-bold text-white">
+                  {col.title}
+                </h2>
+                <ul className="mt-4 space-y-[11px]">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-[#c3c7d2] transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-neutral-800 mb-6 leading-relaxed max-w-md">
-                Des solutions électriques sûres et fiables pour les particuliers
-                et les entreprises. Des nouvelles installations aux dépannages
-                d’urgence, nos électriciens certifiés alimentent votre quotidien
-                avec une qualité digne de confiance.
-              </p>
-
-              {/* Réseaux sociaux */}
-              <div className="flex gap-3 mb-8">
-                {socials.map(({ icon: Icon, label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-950 text-yellow-300 hover:bg-blue-900 hover:text-yellow-200 hover:-translate-y-1 transition-all"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </a>
-                ))}
-              </div>
-
-              {/* Lettre d’information */}
-              {/* <div>
-                <h4 className="font-bold mb-3">
-                  Recevez des conseils de sécurité électrique et des offres spéciales
-                </h4>
-                <form
-                  onSubmit={handleSubscribe}
-                  className="flex max-w-md items-center gap-2 rounded-2xl bg-white p-1.5 shadow-lg"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Votre adresse e-mail"
-                    className="min-w-0 flex-1 bg-transparent px-4 py-2 text-neutral-900 placeholder-neutral-400 focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-blue-950 px-5 py-2.5 font-semibold text-yellow-300 hover:bg-blue-900 transition-colors"
-                  >
-                    S’abonner
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </form>
-              </div> */}
-            </div>
-
-            {/* Liens rapides */}
-            <div>
-              <h3 className="text-lg font-black mb-2 md:mb-5">Liens rapides</h3>
-              <ul className="space-y-2 md:space-y-3">
-                {quickLinks.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="group inline-flex items-center gap-1 text-neutral-800 hover:text-black font-medium transition-colors"
-                    >
-                      <span className="h-0.5 w-0 bg-neutral-900 group-hover:w-3 transition-all" />
-                      {link.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Services */}
-            <div>
-              <h3 className="text-lg font-black mb-5">Nos services</h3>
-              <ul className="space-y-2 md:space-y-3">
-                {services.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="group inline-flex items-center gap-1 text-neutral-800 hover:text-black font-medium transition-colors"
-                    >
-                      <span className="h-0.5 w-0 bg-neutral-900 group-hover:w-3 transition-all" />
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Coordonnées */}
-            <div>
-              <h3 className="text-lg font-black mb-5">Contactez-nous</h3>
-              <ul className="space-y-4">
-                <li className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 flex-shrink-0" />
-                  <a
-                    href="tel:+32491735603"
-                    className="text-neutral-800 hover:text-black font-medium transition-colors"
-                  >
-                    +32 491 7356 03
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 flex-shrink-0" />
-                  <a
-                    href={`mailto:support@${SITE_NAME.toLowerCase()}.com`}
-                    className="break-all text-neutral-800 hover:text-black font-medium transition-colors"
-                  >
-                    support@{SITE_NAME.toLowerCase()}.com
-                  </a>
-                </li>
-              </ul>
-
-              <div className="mt-6">
-                <h4 className="font-bold mb-2">Heures d’ouverture</h4>
-                <div className="text-sm text-neutral-800 space-y-1">
-                  <p>Lun. - Ven. : 8 h 00 - 18 h 00</p>
-                  <p>Sam. : 9 h 00 - 16 h 00</p>
-                  <p className="font-bold">Urgences : 24 h/24, 7 j/7</p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* ── Barre inférieure ── */}
-      <div className="relative bg-blue-950">
-        <div className="px-6 max-w-7xl mx-auto w-full py-5">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-2">
-            <p className="text-brand text-sm text-center md:text-left">
-              © {new Date().getFullYear()} {SITE_NAME}. Tous droits réservés.
-            </p>
+        {/* Bottom */}
+        <div className="flex w-full flex-col gap-5 border-t border-white/[0.07] py-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs text-[#b4b8c4]">
+            © 2026 {SITE_NAME} · Rue des Poissonniers 14, 1000 Bruxelles
+          </p>
 
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              {legalLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-brand hover:text-yellow-300 transition-colors"
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Language switch */}
+            <div className="flex items-center">
+              {languages.map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  className={`rounded-full px-3 py-1.5 text-[11px] font-bold leading-none transition-colors ${
+                    lang === l
+                      ? "bg-brand text-blue-950"
+                      : "text-[#b4b8c4] hover:text-white"
+                  }`}
                 >
-                  {link.label}
-                </a>
+                  {l}
+                </button>
               ))}
             </div>
+
+            {/* Livato */}
+            {/* <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] leading-none"
+            >
+              <span>Powered by</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden
+              >
+                <circle cx="8" cy="8" r="6.5" stroke="#fff" strokeWidth="1.4" />
+                <path
+                  d="M4.8 6.5h6.4M4.8 9.5h6.4"
+                  stroke="#fff"
+                  strokeWidth="1.4"
+                />
+              </svg>
+              <span className="font-bold text-white">Livato</span>
+            </a> */}
+
+            {/* NexPOS */}
+            {/* <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] leading-none"
+            >
+              <span>POS by</span>
+              <svg
+                width="18"
+                height="10"
+                viewBox="0 0 18 10"
+                fill="none"
+                aria-hidden
+              >
+                <path
+                  d="M9 5C7 1 3 1 3 5s4 4 6 0 6-4 6 0-4 4-6 0Z"
+                  stroke="#f97316"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="font-bold text-white">
+                Nex<span className="text-orange-500">POS</span>
+              </span>
+            </a>  */}
           </div>
         </div>
       </div>
     </footer>
   );
-};
+}

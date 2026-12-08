@@ -19,13 +19,9 @@ module.exports = {
     extend: {
       colors: {
         "brand-primary": "#04868j",
-        brand: "#f5e642",
-        "brand-secondary": "#93ebc9",
-        "brand-green": "#12d395",
-        "brand-yellow": "#f1c917",
-        "brand-red": "#ab3b2e",
-        "brand-orange": "#ef903a",
-        //
+        brand: "#d1ff74",
+        bd: "#f4f5f0",
+
         primary: {
           50: "#eff6ff",
           100: "#dbeafe",
@@ -76,6 +72,7 @@ module.exports = {
         "gradient-spark": "linear-gradient(135deg, #eab308 0%, #ca8a04 100%)",
       },
       fontFamily: {
+        zentry: ["zentry", "sans-serif"],
         display: ["Montserrat", "sans-serif"],
         body: ["Inter", "sans-serif"],
       },

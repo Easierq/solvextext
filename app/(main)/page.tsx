@@ -1,27 +1,29 @@
-import AboutSection from "@/components/home/AboutSection";
-import { Hero } from "@/components/home/Hero";
-import Services from "@/components/home/Services";
-import { FeaturedServices } from "@/components/home/FeaturedServices";
-import HorizontalGallery from "@/components/home/HorizontalGallery";
-import ElectricalCTA from "@/components/home/ElectricalCTA";
-import ConsultationForm from "@/components/home/ConsultationForm";
-import { Testimonials } from "@/components/home/testimonials";
-import Accordion from "@/components/accordion/Accordion";
-import { accordionItems } from "@/components/accordion/accordion-data";
+// import Accordion from "@/components/accordion/Accordion";
+// import { accordionItems } from "@/components/accordion/accordion-data";
+import Hero from "@/components/home/Hero";
+import About from "@/components/home/About";
+import ElectricalServices from "@/components/home/ElectricalServices";
+import FeaturedProjects from "@/components/home/FeaturedProjects";
+import PastProjects from "@/components/home/past-projects";
+import BeforeAfter from "@/components/home/BeforeAfter";
+import Blogs from "@/components/home/Blogs";
+import VisitUs from "@/components/home/VisitUs";
+import CtaQuoteForm from "@/components/home/CtaQuoteForm";
 
 export default function HomePage() {
   return (
     <div className="space-y-0">
       <Hero />
-      <Services />
-      <FeaturedServices />
-      <AboutSection />
-      <HorizontalGallery />
-      <Accordion items={accordionItems} />
-      <Testimonials />
+      <About />
+      <ElectricalServices />
+      <PastProjects />
+      {/* <Accordion items={accordionItems} /> */}
+      <FeaturedProjects />
+      <BeforeAfter />
+      <Blogs />
+      <CtaQuoteForm />
 
-      <ElectricalCTA />
-      {/* <ConsultationForm /> */}
+      <VisitUs />
     </div>
   );
 }

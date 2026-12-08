@@ -1,402 +1,146 @@
-// "use client";
-
-// import Link from "next/link";
-// import { motion, useInView } from "framer-motion";
-// import { useRef } from "react";
-// import {
-//   Home,
-//   Building2,
-//   Sun,
-//   Lightbulb,
-//   ShieldCheck,
-//   Zap,
-//   ChevronRight,
-// } from "lucide-react";
-
-// const services = [
-//   {
-//     id: "residential-wiring",
-//     name: "Residential wiring",
-//     desc: "New builds, rewiring, outlets, and switches for your home.",
-//     icon: Home,
-//     tag: "Homes",
-//   },
-//   {
-//     id: "commercial",
-//     name: "Commercial installations",
-//     desc: "Distribution panels and electrical systems for offices and businesses.",
-//     icon: Building2,
-//     tag: "Businesses",
-//   },
-//   {
-//     id: "solar",
-//     name: "Solar and inverters",
-//     desc: "Solar panel, inverter, and battery installation for a stable power supply.",
-//     icon: Sun,
-//     tag: "Backup power",
-//   },
-//   {
-//     id: "lighting",
-//     name: "Lighting installation",
-//     desc: "Indoor, outdoor, and safety lighting installed to professional standards.",
-//     icon: Lightbulb,
-//     tag: "Indoor & outdoor",
-//   },
-//   {
-//     id: "repairs",
-//     name: "Fault diagnosis and repairs",
-//     desc: "Fast diagnosis of faults, tripping breakers, and power cuts.",
-//     icon: ShieldCheck,
-//     tag: "Troubleshooting",
-//   },
-//   {
-//     id: "power-lines",
-//     name: "Power line maintenance",
-//     desc: "Overhead lines, poles, and electrical grid connections.",
-//     icon: Zap,
-//     tag: "Grid work",
-//   },
-// ];
-
-// const proofItems = ["Safe work", "Certified work", "Homes and businesses"];
-
-// function ServiceCard({
-//   service,
-//   index,
-// }: {
-//   service: (typeof services)[number];
-//   index: number;
-// }) {
-//   const ref = useRef(null);
-//   const inView = useInView(ref, { once: true, margin: "-60px" });
-//   const Icon = service.icon;
-
-//   // Connector lines join cards within each 3-column row
-//   const showConnector = index % 3 !== 2 && index !== services.length - 1;
-//   const number = String(index + 1).padStart(2, "0");
-
-//   return (
-//     <motion.div
-//       ref={ref}
-//       initial={{ opacity: 0, y: 36 }}
-//       animate={inView ? { opacity: 1, y: 0 } : {}}
-//       transition={{
-//         duration: 0.65,
-//         delay: (index % 3) * 0.15,
-//         ease: [0.22, 1, 0.36, 1],
-//       }}
-//       className="relative flex flex-col"
-//     >
-//       {/* Connector line (desktop) */}
-//       {showConnector && (
-//         <div className="hidden lg:block absolute top-10 left-[calc(50%+3.5rem)] right-[calc(-50%+1.5rem)] h-px">
-//           <div className="w-full h-full border-t-2 border-dashed border-slate-200" />
-//           <div className="absolute top-1/2 right-0 -translate-y-1/2 w-2 h-2 rounded-full bg-yellow-300" />
-//         </div>
-//       )}
-
-//       {/* To pass the service to your contact page, use:
-//           href={`/contact?service=${encodeURIComponent(service.name)}`} */}
-//       <a
-//         href="tel:+32491735603"
-//         className="flex flex-1 flex-col items-center text-center group"
-//       >
-//         {/* Icon badge */}
-//         <div className="relative mb-6">
-//           <div className="w-20 h-20 rounded-[1.5rem] bg-yellow-100 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-//             <div className="w-14 h-14 rounded-2xl bg-blue-950 flex items-center justify-center shadow-lg">
-//               <Icon className="w-7 h-7 text-yellow-300" strokeWidth={1.75} />
-//             </div>
-//           </div>
-
-//           {/* Number chip */}
-//           {/* <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center">
-//             <span className="text-[10px] font-black text-slate-500">
-//               {number}
-//             </span>
-//           </div> */}
-//         </div>
-
-//         {/* Tag */}
-//         <span className="inline-block mb-3 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">
-//           {service.tag}
-//         </span>
-
-//         <h3 className="text-xl font-black text-blue-950 tracking-tight mb-3">
-//           {service.name}
-//         </h3>
-//         <p className="text-slate-500 text-sm leading-relaxed max-w-[280px] mb-5">
-//           {service.desc}
-//         </p>
-
-//         <span className="mt-auto inline-flex items-center gap-1 rounded-full bg-blue-950 px-4 py-2 text-sm font-bold text-yellow-300 group-hover:bg-yellow-300 group-hover:text-blue-950 transition-colors">
-//           Book now
-//           <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-//         </span>
-//       </a>
-//     </motion.div>
-//   );
-// }
-
-// export default function Services() {
-//   const headerRef = useRef(null);
-//   const inView = useInView(headerRef, { once: true });
-
-//   return (
-//     <section className="py-12 md:py-16 bg-white relative overflow-hidden">
-//       {/* Subtle background */}
-//       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(253,224,71,0.15),transparent)]" />
-//       <div className="absolute inset-0 bg-[linear-gradient(to_right,#17255406_1px,transparent_1px),linear-gradient(to_bottom,#17255406_1px,transparent_1px)] bg-[size:56px_56px]" />
-
-//       <div className="relative z-10 container mx-auto px-6">
-//         {/* Header */}
-//         <div ref={headerRef} className="text-center max-w-2xl mx-auto mb-20">
-//           {/* <motion.p
-//             initial={{ opacity: 0, y: 12 }}
-//             animate={inView ? { opacity: 1, y: 0 } : {}}
-//             transition={{ duration: 0.5 }}
-//             className="text-xs uppercase tracking-[0.35em] text-blue-950 font-bold mb-5"
-//           >
-//             Our Services
-//           </motion.p> */}
-
-//           <motion.h2
-//             initial={{ opacity: 0, y: 24 }}
-//             animate={inView ? { opacity: 1, y: 0 } : {}}
-//             transition={{
-//               duration: 0.65,
-//               delay: 0.1,
-//               ease: [0.22, 1, 0.36, 1],
-//             }}
-//             className="text-3xl md:text-5xl font-black tracking-tight leading-[1.05] text-blue-950 mb-6"
-//           >
-//             Our{" "}
-//             <em className="not-italic inline-block rounded-lg bg-yellow-300 px-2">
-//               Services.
-//             </em>
-//           </motion.h2>
-
-//           <motion.p
-//             initial={{ opacity: 0, y: 16 }}
-//             animate={inView ? { opacity: 1, y: 0 } : {}}
-//             transition={{ duration: 0.5, delay: 0.2 }}
-//             className="text-slate-500 text-lg leading-relaxed"
-//           >
-//             Safe, certified electrical work for every home and business.
-//           </motion.p>
-//         </div>
-
-//         {/* Services */}
-//         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 max-w-5xl mx-auto">
-//           {services.map((service, i) => (
-//             <ServiceCard key={service.id} service={service} index={i} />
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
-
 "use client";
 
-import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import {
-  Home,
-  Building2,
-  Sun,
-  Lightbulb,
-  ShieldCheck,
-  Zap,
-  ChevronRight,
-} from "lucide-react";
+import React from "react";
 
-const services = [
+type Service = {
+  title: string;
+  desc: string;
+  cta: string;
+  href: string;
+  icon: React.ReactNode;
+};
+
+const svg = {
+  width: 18,
+  height: 18,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.9,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const services: Service[] = [
   {
-    id: "residential-wiring",
-    name: "Câblage résidentiel",
-    desc: "Constructions neuves, recâblage, prises et interrupteurs pour votre maison.",
-    icon: Home,
-    tag: "Particuliers",
+    title: "SIM cards and top-ups",
+    desc: "Lycamobile and Orange, activated on the spot. Bring an ID for a new SIM.",
+    cta: "SIM from € 5",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <rect x="7" y="2.5" width="10" height="19" rx="2" />
+        <path d="M11 18.5h2" />
+      </svg>
+    ),
   },
   {
-    id: "commercial",
-    name: "Installations commerciales",
-    desc: "Tableaux de distribution et systèmes électriques pour bureaux et commerces.",
-    icon: Building2,
-    tag: "Entreprises",
+    title: "DHL parcels",
+    desc: "Send and drop off DHL parcels. Fill in the details online, we weigh it at the counter.",
+    cta: "Start a parcel",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+        <path d="m3 8 9 5 9-5M12 13v8" />
+      </svg>
+    ),
   },
   {
-    id: "solar",
-    name: "Solaire et onduleurs",
-    desc: "Installation de panneaux solaires, d’onduleurs et de batteries pour une alimentation stable.",
-    icon: Sun,
-    tag: "Énergie de secours",
+    title: "Luggage storage",
+    desc: "Leave your bags safely in central Brussels and explore.",
+    cta: "Book storage",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <rect x="6" y="6" width="12" height="14" rx="2.5" />
+        <path d="M9.5 6V3.5h5V6M10 10v6M14 10v6M9 20v1.5M15 20v1.5" />
+      </svg>
+    ),
   },
   {
-    id: "lighting",
-    name: "Installation d’éclairage",
-    desc: "Éclairage intérieur, extérieur et de sécurité, installé selon les normes professionnelles.",
-    icon: Lightbulb,
-    tag: "Intérieur et extérieur",
+    title: "Phone repairs",
+    desc: "Screens, batteries, charging ports and cameras. Send your model and a photo for a quote.",
+    cta: "Book a repair",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z" />
+      </svg>
+    ),
   },
   {
-    id: "repairs",
-    name: "Diagnostic de pannes et réparations",
-    desc: "Diagnostic rapide des pannes, des disjonctions et des coupures de courant.",
-    icon: ShieldCheck,
-    tag: "Dépannage",
+    title: "Money transfer",
+    desc: "Send money abroad with RIA at the counter. Bring an ID.",
+    cta: "Opening hours",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <path d="M21.5 2.5 11 13M21.5 2.5 15 21.5l-4-8.5-8.5-4 19-6.5Z" />
+      </svg>
+    ),
   },
   {
-    id: "power-lines",
-    name: "Entretien des lignes électriques",
-    desc: "Lignes aériennes, poteaux et raccordements au réseau électrique.",
-    icon: Zap,
-    tag: "Travaux réseau",
+    title: "Scanning",
+    desc: "Scan documents and photos at the counter.",
+    cta: "Ask at the counter",
+    href: "#",
+    icon: (
+      <svg {...svg}>
+        <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12l-5-5Z" />
+        <path d="M14 2.5v5h5M9 13h6M9 17h6" />
+      </svg>
+    ),
   },
 ];
-
-const proofItems = [
-  "Travail sécurisé",
-  "Travail certifié",
-  "Particuliers et entreprises",
-];
-
-function ServiceCard({
-  service,
-  index,
-}: {
-  service: (typeof services)[number];
-  index: number;
-}) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const Icon = service.icon;
-
-  // Des lignes relient les cartes de chaque rangée de 3 colonnes
-  const showConnector = index % 3 !== 2 && index !== services.length - 1;
-  const number = String(index + 1).padStart(2, "0");
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 36 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.65,
-        delay: (index % 3) * 0.15,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="relative flex flex-col"
-    >
-      {/* Ligne de liaison (ordinateur) */}
-      {showConnector && (
-        <div className="hidden lg:block absolute top-10 left-[calc(50%+3.5rem)] right-[calc(-50%+1.5rem)] h-px">
-          <div className="w-full h-full border-t-2 border-dashed border-slate-200" />
-          <div className="absolute top-1/2 right-0 -translate-y-1/2 w-2 h-2 rounded-full bg-yellow-300" />
-        </div>
-      )}
-
-      {/* Pour transmettre le service à votre page de contact, utilisez :
-          href={`/contact?service=${encodeURIComponent(service.name)}`} */}
-      <a
-        href="tel:+32491735603"
-        className="flex flex-1 flex-col items-center text-center group"
-      >
-        {/* Pastille d’icône */}
-        <div className="relative mb-6">
-          <div className="w-20 h-20 rounded-[1.5rem] bg-yellow-100 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-            <div className="w-14 h-14 rounded-2xl bg-blue-950 flex items-center justify-center shadow-lg">
-              <Icon className="w-7 h-7 text-yellow-300" strokeWidth={1.75} />
-            </div>
-          </div>
-
-          {/* Pastille numérotée */}
-          {/* <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-white border-2 border-slate-100 flex items-center justify-center">
-            <span className="text-[10px] font-black text-slate-500">
-              {number}
-            </span>
-          </div> */}
-        </div>
-
-        {/* Étiquette */}
-        <span className="inline-block mb-3 px-3 py-1 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">
-          {service.tag}
-        </span>
-
-        <h3 className="text-xl font-black text-blue-950 tracking-tight mb-3">
-          {service.name}
-        </h3>
-        <p className="text-slate-500 text-sm leading-relaxed max-w-[280px] mb-5">
-          {service.desc}
-        </p>
-
-        <span className="mt-auto inline-flex items-center gap-1 rounded-full bg-blue-950 px-4 py-2 text-sm font-bold text-yellow-300 group-hover:bg-yellow-300 group-hover:text-blue-950 transition-colors">
-          Réserver
-          <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </span>
-      </a>
-    </motion.div>
-  );
-}
 
 export default function Services() {
-  const headerRef = useRef(null);
-  const inView = useInView(headerRef, { once: true });
-
   return (
-    <section className="py-8 md:py-16 bg-white relative overflow-hidden">
-      {/* Arrière-plan discret */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(253,224,71,0.15),transparent)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#17255406_1px,transparent_1px),linear-gradient(to_bottom,#17255406_1px,transparent_1px)] bg-[size:56px_56px]" />
+    <section
+      className="bg-white"
+      style={{ padding: "clamp(7px, 1.8vw, 22px)" }}
+    >
+      <div
+        className="w-full bg-[#111111] text-white"
+        style={{
+          borderRadius: "clamp(24px, 2.6vw, 32px)",
+          padding: "clamp(16px, 5.9vw, 72px)",
+        }}
+      >
+        <h2 className="text-[24px] font-bold leading-tight tracking-tight md:text-[32px]">
+          At the counter
+        </h2>
+        <p className="mt-3 text-[13px] text-[#b4b8c4] md:mt-4 md:text-[15px]">
+          Walk in, or message us first.
+        </p>
 
-      <div className="relative z-10 container mx-auto px-6">
-        {/* En-tête */}
-        <div
-          ref={headerRef}
-          className="text-center max-w-2xl mx-auto mb-12 md:mb-20"
-        >
-          {/* <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="text-xs uppercase tracking-[0.35em] text-blue-950 font-bold mb-5"
-          >
-            Nos services
-          </motion.p> */}
+        <div className="mt-6 grid grid-cols-1 gap-[14px] md:mt-9 md:grid-cols-2 lg:grid-cols-3 lg:gap-[14px]">
+          {services.map((s) => (
+            <div
+              key={s.title}
+              className="flex flex-col rounded-[22px] bg-[#1b1c20] p-5 md:min-h-[160px]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[7px] bg-yellow-300 text-[#111] md:h-[34px] md:w-[34px] md:rounded-[9px]">
+                  <span className="scale-[0.72] md:scale-100">{s.icon}</span>
+                </span>
+                <h3 className="text-[14px] font-bold leading-tight md:text-[16px]">
+                  {s.title}
+                </h3>
+              </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{
-              duration: 0.65,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="text-3xl md:text-5xl font-black tracking-tight leading-[1.05] text-blue-950 mb-6"
-          >
-            Nos{" "}
-            <em className="not-italic inline-block rounded-lg bg-yellow-300 px-2">
-              services.
-            </em>
-          </motion.h2>
+              <p className="mt-4 text-[11px] leading-[19px] text-[#b4b8c4] md:text-[12.5px]">
+                {s.desc}
+              </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-slate-500 text-lg leading-relaxed"
-          >
-            Des travaux électriques sûrs et certifiés pour chaque foyer et
-            chaque entreprise.
-          </motion.p>
-        </div>
-
-        {/* Liste des services */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 md:gap-y-16 max-w-5xl mx-auto">
-          {services.map((service, i) => (
-            <ServiceCard key={service.id} service={service} index={i} />
+              <a
+                href={s.href}
+                className="mt-auto pt-4 text-[11px] font-bold text-yellow-300 hover:underline md:text-[12px]"
+              >
+                {s.cta}
+              </a>
+            </div>
           ))}
         </div>
       </div>

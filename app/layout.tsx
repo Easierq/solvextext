@@ -1,32 +1,27 @@
 // @ts-ignore -- Next.js handles global CSS imports at build time.
 import "./globals.css";
 import { Outfit } from "next/font/google";
+
 import type { Metadata } from "next";
 
 const font = Outfit({ subsets: ["latin"] });
-// import { Poppins } from "next/font/google";
 
-// const inter = Poppins({
-//   subsets: ["latin"],
-//   display: "swap",
-//   weight: ["300", "400", "500", "600", "700"],
-// });
 import { Toaster } from "@/components/ui/toaster";
 
 import { cn } from "@/lib/utils";
-import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import Loader from "@/components/layout/Loader";
+import MobileBottomBar from "@/components/layout/MobileBottomBar";
 
 const SITE_CONFIG = {
-  name: "Duqelec",
-  company: "Duqelec Solutions électriques",
-  url: "https://duqelec.vercel.app",
-  twitterHandle: "@duqelec",
+  name: "Athsterisk",
+  company: "Athsterisk Solutions électriques",
+  url: "https://athsterisk.vercel.app",
+  twitterHandle: "@Athsterisk",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_CONFIG.name} - Électricien professionnel et services électriques`,
+    default: `${SITE_CONFIG.name} - Électricité Génerale`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: `Power your home or business safely with ${SITE_CONFIG.name}. Reliable, certified electrical solutions including emergency repairs, wiring installations, panel upgrades, and smart home lighting.`,
@@ -116,9 +111,14 @@ export default function RootLayout({
       <body className={cn(font.className, "")}>
         {/* <body> */}
         <Loader />
+        <MobileBottomBar
+          isOpen={true}
+          statusText="Open · until 21:00"
+          directionsHref="https://maps.google.com/?q=iconnectstore"
+          whatsappHref="https://wa.me/32123456789?text=Hi%2C%20I%20have%20a%20question"
+        />
         <Toaster />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );
