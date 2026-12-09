@@ -172,7 +172,7 @@ export default function ElectricalServices() {
                   style={{
                     fontSize: s.big
                       ? "clamp(26px, 3.4vw, 46px)"
-                      : "clamp(17px, 1.6vw, 21px)",
+                      : "clamp(18px, 1.6vw, 24px)",
                   }}
                 >
                   {s.title}

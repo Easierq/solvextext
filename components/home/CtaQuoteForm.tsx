@@ -65,10 +65,10 @@ export default function CtaQuoteForm() {
 
           <ul className="space-y-3 text-[14px] font-medium">
             <li className="flex items-center gap-3">
-              <Phone size={16} /> +32 477 3504 6
+              <Phone size={16} /> +32 491 73 56 03
             </li>
             <li className="flex items-center gap-3">
-              <Mail size={16} /> hello@example.com
+              <Mail size={16} /> info.athsterisk@gmail.com
             </li>
             <li className="flex items-center gap-3">
               <MapPin size={16} /> Liège, Belgique

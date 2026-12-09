@@ -117,7 +117,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="flex w-full flex-col gap-5 border-t border-white/[0.07] pt-6 pb-10 md:py-6 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-[#b4b8c4]">
-            © 2026 {SITE_NAME} · Rue des Poissonniers 14, 1000 Bruxelles
+            © 2026 {SITE_NAME} · 4000 Liège, Belgique
           </p>
 
           <div className="flex flex-wrap items-center gap-2">
